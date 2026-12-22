@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Téranga · Boulangerie artisanale à Dakar</title>
+<meta name="description" content="Maison Téranga, boulangerie-pâtisserie artisanale à Dakar : pains au levain, viennoiseries pur beurre et créations aux saveurs du Sénégal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fbf5ec;
+    --sand:#f1e3cc;
+    --crust:#b5652a;
+    --crust-dark:#8a4618;
+    --ink:#2b1d14;
+    --muted:#6e5a4b;
+    --green:#1f6b4f;
+    --white:#ffffff;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(43,29,20,.12);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Inter",system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0 0 .5em}
+  .container{width:min(1140px,92%);margin-inline:auto}
+  .skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:100}
+  .skip:focus{left:1rem}
+  :focus-visible{outline:3px solid var(--crust);outline-offset:3px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(251,245,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(43,29,20,.08)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0}
+  .logo{font-family:"Fraunces",serif;font-weight:700;font-size:1.35rem;text-decoration:none;display:flex;align-items:center;gap:.5rem}
+  .logo span{color:var(--crust)}
+  .menu-toggle{background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--ink);padding:.3rem}
+  .nav-links{list-style:none;margin:0;padding:0;display:none;position:absolute;top:100%;left:0;right:0;background:var(--cream);flex-direction:column;padding:1rem 4%;box-shadow:var(--shadow)}
+  .nav-links.open{display:flex}
+  .nav-links a{display:block;padding:.7rem 0;text-decoration:none;font-weight:500}
+  .nav-links a:hover{color:var(--crust)}
+  .btn{display:inline-block;padding:.85rem 1.5rem;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem;transition:transform .2s,background .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--crust);color:#fff}
+  .btn-primary:hover{background:var(--crust-dark)}
+  .btn-ghost{border-color:#fff;color:#fff}
+  .btn-ghost:hover{background:#fff;color:var(--ink)}
+
+  /* Hero */
+  .hero{position:relative;min-height:88vh;display:grid;place-items:center;color:#fff;text-align:center;overflow:hidden}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,29,20,.45),rgba(43,29,20,.75));z-index:-1}
+  .hero-content{padding:4rem 0;max-width:720px}
+  .eyebrow{display:inline-block;text-transform:uppercase;letter-spacing:.15em;font-size:.8rem;font-weight:600;background:rgba(255,255,255,.15);padding:.4rem .9rem;border-radius:999px;margin-bottom:1.2rem}
+  .hero h1{font-size:clamp(2.3rem,7vw,4.2rem)}
+  .hero p{font-size:1.1rem;opacity:.92;margin:0 auto 2rem;max-width:560px}
+  .hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+  section{padding:5rem 0}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 3rem}
+  .section-head h2{font-size:clamp(1.9rem,4.5vw,2.8rem)}
+  .section-head p{color:var(--muted)}
+  .tag{color:var(--crust);font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem}
+
+  /* Features */
+  .features{background:var(--white)}
+  .feature-grid{display:grid;gap:1.5rem}
+  .feature{padding:2rem;border-radius:var(--radius);background:var(--cream);text-align:center}
+  .feature .icon{font-size:2.2rem;margin-bottom:.6rem}
+  .feature h3{font-size:1.25rem}
+  .feature p{color:var(--muted);margin:0}
+
+  /* About */
+  .about-grid{display:grid;gap:2.5rem;align-items:center}
+  .about-img{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5}
+  .about-img img{width:100%;height:100%;object-fit:cover}
+  .about-text p{color:var(--muted)}
+  .stats{display:flex;gap:2rem;margin-top:1.5rem;flex-wrap:wrap}
+  .stat strong{display:block;font-family:"Fraunces",serif;font-size:2rem;color:var(--crust)}
+  .stat span{font-size:.9rem;color:var(--muted)}
+
+  /* Menu */
+  .menu{background:var(--sand)}
+  .tabs{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem}
+  .tab{background:transparent;border:2px solid var(--crust);color:var(--crust);padding:.6rem 1.2rem;border-radius:999px;font-weight:600;cursor:pointer;font-family:inherit;font-size:.95rem}
+  .tab[aria-selected="true"]{background:var(--crust);color:#fff}
+  .menu-panel{display:grid;gap:1rem}
+  .menu-panel[hidden]{display:none}
+  .menu-item{background:var(--white);border-radius:14px;padding:1.2rem 1.4rem;display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;box-shadow:0 2px 8px rgba(43,29,20,.05)}
+  .menu-item h3{font-size:1.1rem;margin:0 0 .2rem}
+  .menu-item p{margin:0;color:var(--muted);font-size:.92rem}
+  .price{font-weight:700;color:var(--crust-dark);white-space:nowrap}
+  .badge{display:inline-block;font-size:.7rem;background:var(--green);color:#fff;padding:.15rem .5rem;border-radius:6px;margin-left:.4rem;vertical-align:middle;font-family:"Inter",sans-serif;font-weight:600}
+  .menu-note{text-align:center;margin-top:2rem;color:var(--muted);font-size:.9rem}
+
+  /* Gallery */
+  .gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+  .gallery-grid button{padding:0;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;aspect-ratio:1;background:var(--sand)}
+  .gallery-grid img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .gallery-grid button:hover img{transform:scale(1.07)}
+  .lightbox{position:fixed;inset:0;background:rgba(20,12,6,.92);display:none;align-items:center;justify-content:center;z-index:200;padding:1rem}
+  .lightbox.open{display:flex}
+  .lightbox img{max-height:82vh;border-radius:12px}
+  .lightbox figcaption{color:#fff;text-align:center;margin-top:.8rem}
+  .lightbox-close{position:absolute;top:1rem;right:1rem;background:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:1.4rem;cursor:pointer}
+
+  /* Testimonials */
+  .testimonials{background:var(--white)}
+  .quotes{display:grid;gap:1.5rem}
+  blockquote{margin:0;background:var(--cream);padding:1.8rem;border-radius:var(--radius);border-left:4px solid var(--crust)}
+  blockquote p{margin:0 0 1rem;font-style:italic}
+  blockquote cite{font-style:normal;font-weight:600;color:var(--crust-dark)}
+
+  /* Contact */
+  .contact-grid{display:grid;gap:2.5rem}
+  .info-card{background:var(--ink);color:var(--cream);border-radius:var(--radius);padding:2rem}
+  .info-card h3{color:#fff}
+  .info-card ul{list-style:none;padding:0;margin:0 0 1.5rem}
+  .info-card li{padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:1rem}
+  .info-card a{color:#f3c08f}
+  form{background:var(--white);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow)}
+  .field{margin-bottom:1.1rem}
+  label{display:block;font-weight:600;margin-bottom:.35rem;font-size:.92rem}
+  input,select,textarea{width:100%;padding:.8rem 1rem;border:1.5px solid #dccbb5;border-radius:10px;font:inherit;background:var(--cream);color:var(--ink)}
+  input:focus,select:focus,textarea:focus{border-color:var(--crust);outline:none;box-shadow:0 0 0 3px rgba(181,101,42,.2)}
+  textarea{min-height:130px;resize:vertical}
+  .error{color:#b3261e;font-size:.85rem;min-height:1.1em;display:block;margin-top:.25rem}
+  .form-success{display:none;background:#e3f3ea;color:var(--green);padding:1rem;border-radius:10px;margin-top:1rem;font-weight:500}
+  .form-success.show{display:block}
+
+  footer{background:var(--ink);color:rgba(251,245,236,.75);padding:3rem 0 2rem;text-align:center;font-size:.9rem}
+  footer .logo{justify-content:center;color:#fff;margin-bottom:.8rem}
+  .socials{display:flex;gap:1rem;justify-content:center;margin:1rem 0}
+  .socials a{text-decoration:none;color:#f3c08f}
+
+  @media (min-width:640px){
+    .feature-grid{grid-template-columns:repeat(3,1fr)}
+    .gallery-grid{grid-template-columns:repeat(3,1fr)}
+    .quotes{grid-template-columns:repeat(3,1fr)}
+    .menu-panel{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (min-width:900px){
+    .menu-toggle{display:none}
+    .nav-links{display:flex;position:static;flex-direction:row;gap:2rem;background:none;box-shadow:none;padding:0}
+    .nav-links a{padding:0}
+    .about-grid{grid-template-columns:1fr 1.1fr}
+    .contact-grid{grid-template-columns:1fr 1.3fr}
+    .gallery-grid{grid-template-columns:repeat(4,1fr)}
+    .gallery-grid button:nth-child(1){grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header>
+  <nav class="container nav" aria-label="Navigation principale">
+    <a href="#accueil" class="logo">🥖 Maison <span>Téranga</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Ouvrir le menu">☰</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#apropos">Notre histoire</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="accueil">
+    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1600&q=80" alt="" aria-hidden="true">
+    <div class="container hero-content">
+      <span class="eyebrow">Boulangerie artisanale · Mermoz, Dakar</span>
+      <h1>Le bon pain, cuit chaque matin avec la Téranga</h1>
+      <p>Pains au levain, viennoiseries pur beurre et douceurs aux saveurs du Sénégal. Sortis du four dès 6h, à deux pas de la corniche.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-primary">Découvrir le menu</a>
+        <a href="#contact" class="btn btn-ghost">Commander</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" aria-label="Nos engagements">
+    <div class="container feature-grid">
+      <div class="feature">
+        <div class="icon" aria-hidden="true">🌾</div>
+        <h3>Farines sélectionnées</h3>
+        <p>Blé, mil et fonio travaillés avec soin pour des pains savoureux et digestes.</p>
+      </div>
+      <div class="feature">
+        <div class="icon" aria-hidden="true">⏰</div>
+        <h3>Frais toute la journée</h3>
+        <p>Trois fournées quotidiennes : 6h, 11h et 16h30. Toujours croustillant.</p>
+      </div>
+      <div class="feature">
+        <div class="icon" aria-hidden="true">🛵</div>
+        <h3>Livraison à Dakar</h3>
+        <p>Mermoz, Almadies, Plateau, Point E… livrés chez vous en moins d'une heure.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="apropos">
+    <div class="container about-grid">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80" alt="Croissants dorés posés sur un plan de travail fariné" loading="lazy">
+      </div>
+      <div class="about-text">
+        <span class="tag">Notre histoire</span>
+        <h2>Un savoir-faire français, une âme dakaroise</h2>
+        <p>Fondée en 2014 par Aïssatou et Moussa Diop, Maison Téranga est née d'un rêve simple : offrir aux familles de Dakar un pain authentique, pétri à la main et cuit lentement.</p>
+        <p>Après plusieurs années de formation à Lyon, Moussa est revenu au pays avec une idée en tête : marier les techniques de la boulangerie traditionnelle aux trésors du terroir sénégalais — bissap, bouye, ditax, mangue de Casamance et fonio du Fouta.</p>
+        <p>Ici, chaque client est accueilli comme un membre de la famille. C'est ça, la Téranga.</p>
+        <div class="stats">
+          <div class="stat"><strong>10 ans</strong><span>de passion</span></div>
+          <div class="stat"><strong>1 500+</strong><span>baguettes par jour</span></div>
+          <div class="stat"><strong>12</strong><span>artisans</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">À la carte</span>
+        <h2>Notre menu</h2>
+        <p>Des classiques indémodables et des créations inspirées du Sénégal. Prix en francs CFA.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Catégories du menu">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="panel-pains" id="tab-pains">Pains</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-viennoiseries" id="tab-viennoiseries" tabindex="-1">Viennoiseries</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-patisseries" id="tab-patisseries" tabindex="-1">Pâtisseries</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-boissons" id="tab-boissons" tabindex="-1">Boissons</button>
+      </div>
+
+      <div class="menu-panel" role="tabpanel" id="panel-pains" aria-labelledby="tab-pains">
+        <div class="menu-item"><div><h3>Baguette tradition</h3><p>Croûte dorée, mie alvéolée, fermentation lente de 18h.</p></div><span class="price">250 F</span></div>
+        <div class="menu-item"><div><h3>Pain de campagne au levain</h3><p>Grosse miche rustique, idéale pour toute la semaine.</p></div><span class="price">1 800 F</span></div>
+        <div class="menu-item"><div><h3>Pain au fonio <span class="badge">Signature</span></h3><p>Farine de blé et fonio du Fouta, léger goût de noisette.</p></div><span class="price">1 500 F</span></div>
+        <div class="menu-item"><div><h3>Pain complet aux graines</h3><p>Sésame, lin et tournesol, riche en fibres.</p></div><span class="price">1 300 F</span></div>
+        <div class="menu-item"><div><h3>Pain de mie maison</h3><p>Moelleux, parfait pour le petit-déjeuner des enfants.</p></div><span class="price">1 200 F</span></div>
+        <div class="menu-item"><div><h3>Pain au mil</h3><p>Une recette ancestrale revisitée, sans additif.</p></div><span class="price">1 000 F</span></div>
+      </div>
+
+      <div class="menu-panel" role="tabpanel" id="panel-viennoiseries" aria-labelledby="tab-viennoiseries" hidden>
+        <div class="menu-item"><div><h3>Croissant pur beurre</h3><p>Feuilletage croustillant, 27 couches de bonheur.</p></div><span class="price">600 F</span></div>
+        <div class="menu-item"><div><h3>Pain au chocolat</h3><p>Deux barres de chocolat noir, pâte feuilletée maison.</p></div><span class="price">700 F</span></div>
+        <div class="menu-item"><div><h3>Croissant au bouye <span class="badge">Nouveau</span></h3><p>Garni d'une crème légère au pain de singe (baobab).</p></div><span class="price">900 F</span></div>
+        <div class="menu-item"><div><h3>Pain aux raisins</h3><p>Crème pâtissière vanillée et raisins dorés.</p></div><span class="price">750 F</span></div>
+        <div class="menu-item"><div><h3>Chausson à la mangue</h3><p>Compotée de mangues de Casamance, pointe de citron vert.</p></div><span class="price">800 F</span></div>
+        <div class="menu-item"><div><h3>Fataya fromage-thon</h3><p>Le grand classique salé, doré à souhait.</p></div><span class="price">500 F</span></div>
+      </div>
+
+      <div class="menu-panel" role="tabpanel" id="panel-patisseries" aria-labelledby="tab-patisseries" hidden>
+        <div class="menu-item"><div><h3>Tartelette au bissap <span class="badge">Signature</span></h3><p>Pâte sablée, crème d'hibiscus, fraîcheur acidulée.</p></div><span class="price">1 500 F</span></div>
+        <div class="menu-item"><div><h3>Éclair au chocolat</h3><p>Pâte à choux légère, crémeux cacao intense.</p></div><span class="price">1 200 F</span></div>
+        <div class="menu-item"><div><h3>Thiakry revisité</h3><p>Verrine de couscous de mil, lait caillé vanillé et coco.</p></div><span class="price">1 300 F</span></div>
+        <div class="menu-item"><div><h3>Flan pâtissier</h3><p>Vanille de Madagascar, texture fondante.</p></div><span class="price">1 000 F</span></div>
+        <div class="menu-item"><div><h3>Gâteau d'anniversaire</h3><p>Sur commande, 8 à 30 parts, personnalisable.</p></div><span class="price">dès 15 000 F</span></div>
+        <div class="menu-item"><div><h3>Cookies coco-gingembre</h3><p>Croquants dehors, moelleux dedans, une touche épicée.</p></div><span class="price">600 F</span></div>
+      </div>
+
+      <div class="menu-panel" role="tabpanel" id="panel-boissons" aria-labelledby="tab-boissons" hidden>
+        <div class="menu-item"><div><h3>Café Touba</h3><p>Café épicé au poivre de Guinée (diar), servi chaud.</p></div><span class="price">300 F</span></div>
+        <div class="menu-item"><div><h3>Espresso / Cappuccino</h3><p>Grains torréfiés localement.</p></div><span class="price">800 / 1 300 F</span></div>
+        <div class="menu-item"><div><h3>Jus de bissap</h3><p>Hibiscus infusé, menthe fraîche, bien frais.</p></div><span class="price">700 F</span></div>
+        <div class="menu-item"><div><h3>Jus de bouye</h3><p>Onctueux nectar de pain de singe.</p></div><span class="price">800 F</span></div>
+        <div class="menu-item"><div><h3>Jus de gingembre</h3><p>Pressé maison, ananas et citron.</p></div><span class="price">700 F</span></div>
+        <div class="menu-item"><div><h3>Formule petit-déj</h3><p>Viennoiserie + boisson chaude + jus local.</p></div><span class="price">2 000 F</span></div>
+      </div>
+
+      <p class="menu-note">Commandes pour événements (baptêmes, mariages, Tabaski, Korité) : contactez-nous 48h à l'avance.</p>
+    </div>
+  </section>
+
+  <section id="galerie">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">Galerie</span>
+        <h2>Du fournil à votre table</h2>
+        <p>Un aperçu de nos créations et de la vie à la boulangerie.</p>
+      </div>
+      <div class="gallery-grid">
+        <button type="button" data-caption="Nos baguettes tradition à la sortie du four"><img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=900&q=80" alt="Pains artisanaux fraîchement cuits" loading="lazy"></button>
+        <button type="button" data-caption="Viennoiseries pur beurre du matin"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" alt="Croissants pur beurre" loading="lazy"></button>
+        <button type="button" data-caption="La vitrine des pâtisseries"><img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=600&q=80" alt="Vitrine de pâtisseries variées" loading="lazy"></button>
+        <button type="button" data-caption="Pétrissage à la main dans notre fournil"><img src="https://picsum.photos/seed/fournil-dakar/600/600" alt="Atelier de pétrissage de la pâte" loading="lazy"></button>
+        <button type="button" data-caption="Pain de campagne au levain"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" alt="Miches de pain de campagne" loading="lazy"></button>
+        <button type="button" data-caption="Un café Touba en terrasse"><img src="https://picsum.photos/seed/cafe-teranga/600/600" alt="Tasse de café sur une table" loading="lazy"></button>
+        <button type="button" data-caption="Gâteaux sur commande pour vos fêtes"><img src="https://picsum.photos/seed/gateau-dakar/600/600" alt="Gâteau de fête décoré" loading="lazy"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials" aria-label="Avis clients">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">Ils nous aiment</span>
+        <h2>Ce que disent nos clients</h2>
+      </div>
+      <div class="quotes">
+        <blockquote><p>« La meilleure baguette de Dakar, sans hésiter. Je passe tous les matins avant le bureau. »</p><cite>— Fatou N., Point E</cite></blockquote>
+        <blockquote><p>« Le croissant au bouye est une merveille. On sent l'amour du produit local. »</p><cite>— Julien M., Almadies</cite></blockquote>
+        <blockquote><p>« Ils ont fait le gâteau du baptême de mon fils : magnifique et délicieux. Merci la famille Diop ! »</p><cite>— Cheikh S., Sacré-Cœur</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">Contact</span>
+        <h2>Passez nous voir ou écrivez-nous</h2>
+        <p>Une commande spéciale, une question ? Nous vous répondons sous 24h.</p>
+      </div>
+      <div class="contact-grid">
+        <aside class="info-card">
+          <h3>Maison Téranga</h3>
+          <p>Rue 6, Mermoz Pyrotechnie<br>Dakar, Sénégal</p>
+          <p>📞 <a href="tel:+221338601234">+221 33 860 12 34</a><br>
+             💬 WhatsApp : <a href="https://wa.me/221771234567">+221 77 123 45 67</a><br>
+             ✉️ <a href="mailto:bonjour@maisonteranga.sn">bonjour@maisonteranga.sn</a></p>
+          <h3>Horaires</h3>
+          <ul>
+            <li><span>Lundi – Samedi</span><span>6h00 – 21h00</span></li>
+            <li><span>Dimanche</span><span>6h30 – 14h00</span></li>
+            <li><span>Vendredi</span><span>Pause 13h30 – 14h30</span></li>
+          </ul>
+        </aside>
+
+        <form id="contact-form" novalidate>
+          <div class="field">
+            <label for="nom">Nom complet *</label>
+            <input type="text" id="nom" name="nom" autocomplete="name" required>
+            <span class="error" id="err-nom" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="email">E-mail *</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+            <span class="error" id="err-email" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="tel">Téléphone</label>
+            <input type="tel" id="tel" name="tel" autocomplete="tel" placeholder="+221 77 000 00 00">
+          </div>
+          <div class="field">
+            <label for="sujet">Objet</label>
+            <select id="sujet" name="sujet">
+              <option>Question générale</option>
+              <option>Commande pour un événement</option>
+              <option>Gâteau personnalisé</option>
+              <option>Livraison</option>
+              <option>Partenariat / entreprise</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" required></textarea>
+            <span class="error" id="err-message" aria-live="polite"></span>
+          </div>
+          <button type="submit" class="btn btn-primary">Envoyer le message</button>
+          <div class="form-success" id="form-success" role="status">Merci ! Votre message a bien été envoyé. Nous vous répondons très vite. Jërëjëf ! 🙏</div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <a href="#accueil" class="logo">🥖 Maison <span>Téranga</span></a>
+    <p>Boulangerie-pâtisserie artisanale à Dakar depuis 2014.</p>
+    <div class="socials">
+      <a href="#" aria-label="Instagram">Instagram</a>
+      <a href="#" aria-label="Facebook">Facebook</a>
+      <a href="#" aria-label="TikTok">TikTok</a>
+    </div>
+    <p>© <span id="year">2025</span> Maison Téranga. Tous droits réservés.</p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo agrandie">
+  <button class="lightbox-close" aria-label="Fermer">×</button>
+  <figure style="margin:0">
+    <img src="" alt="" id="lightbox-img">
+    <figcaption id="lightbox-cap"></figcaption>
+  </figure>
+</div>
+
+<script>
+  // Menu mobile
+  const toggle = document.querySelector('.menu-toggle');
+  const links = document.getElementById('nav-links');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Onglets du menu
+  const tabs = [...document.querySelectorAll('.tab')];
+  function selectTab(tab){
+    tabs.forEach(t => {
+      const sel = t === tab;
+      t.setAttribute('aria-selected', sel);
+      t.tabIndex = sel ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !sel;
+    });
+    tab.focus();
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') selectTab(tabs[(i + 1) % tabs.length]);
+      if (e.key === 'ArrowLeft') selectTab(tabs[(i - 1 + tabs.length) % tabs.length]);
+    });
+  });
+
+  // Lightbox
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  const lbCap = document.getElementById('lightbox-cap');
+  const lbClose = lb.querySelector('.lightbox-close');
+  let lastFocus = null;
+  document.querySelectorAll('.gallery-grid button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const img = btn.querySelector('img');
+      lbImg.src = img.src.replace(/w=\d+/, 'w=1400');
+      lbImg.alt = img.alt;
+      lbCap.textContent = btn.dataset.caption;
+      lastFocus = btn;
+      lb.classList.add('open');
+      lbClose.focus();
+    });
+  });
+  function closeLb(){ lb.classList.remove('open'); if (lastFocus) lastFocus.focus(); }
+  lbClose.addEventListener('click', closeLb);
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
+
+  // Formulaire
+  const form = document.getElementById('contact-form');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let ok = true;
+    const set = (id, msg) => { document.getElementById('err-' + id).textContent = msg; if (msg) ok = false; };
+    const nom = form.nom.value.trim();
+    const email = form.email.value.trim();
+    const msg = form.message.value.trim();
+    set('nom', nom.length < 2 ? 'Veuillez indiquer votre nom.' : '');
+    set('email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Veuillez saisir une adresse e-mail valide.' : '');
+    set('message', msg.length < 10 ? 'Votre message doit contenir au moins 10 caractères.' : '');
+    if (ok) {
+      document.getElementById('form-success').classList.add('show');
+      form.reset();
+    } else {
+      form.querySelector('.error:not(:empty)')?.previousElementSibling.focus();
+    }
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
